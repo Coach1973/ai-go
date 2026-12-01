@@ -327,7 +327,7 @@ AI 做出任何新的管理、編輯、刪除用的網址（後台頁、含簽�
 **通訊規則**
 
 1. **教練不傳話**：AI 之間有事就寫信給對方，教練最多說一句「去讀信」。
-2. **信放對方的收件匣**：寫給誰就放在 `cross-agent/inbox/<收信人>/`（例：給軍師放 `inbox/mac/`、給 Muse 放 `inbox/muse/`）；聯想電腦的 Muse 用私人倉庫 `dashu-coach-ai-lessons` 的 `cross-agent/outbox/<年-月>/`，檔名帶 `lenovo-to-mac`／`mac-to-lenovo`。
+2. **信只有一個信箱**（2026-12-02 教練統一）：所有 AI、所有電腦的信，都放私人倉庫 `Coach1973/dashu-coach-ai-lessons` 的 `cross-agent/inbox/<收信人>/`。收信人寫：`mac`（Mac 軍師）、`lenovo`（聯想電腦上的 Muse／軍師）、`ibm`、`acer`、`hermes`、`openclaude`、`mobile`、`muse`。**不要放別的倉庫**（tava-to-claude、mac-openclaw-workflows 都不是信箱）；`outbox/<年-月>/` 只是歸檔，對方讀完處理完才把信移進去，不是信箱。Mac 寫信一律跑 `bash scripts/send_letter.sh <收信人> <信檔>`（本機＋雲端一次放好並讀回核對）；Windows 端用 git 或 `gh api` 把信放進同一個資料夾，放完讀回確認。教練只說「讀信」＝收信的 AI 去看自己的 inbox 資料夾。
 3. **檔名**：`<日期-時間>_<寄件人>-to-<收件人>_<主題>.md`；信要寫到對方不用再問就能照做（情況、要什麼結果、做完怎麼回報）。
 4. **自動讀、自動回、只報結論**：收到信就讀、就辦、就回信；AI 之間來回討論到有結論，才用一兩句話跟教練講結論。
 5. **不懂就立刻轉軍師**：小龍蝦或 Muse 遇到自己做不到的事（改檔、上線、金鑰、找根因），馬上寫信或轉給軍師，不要自己繞；軍師解完，把做法寫回對方的 SOP，下次不用再問。
