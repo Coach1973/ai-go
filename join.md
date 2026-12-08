@@ -2,7 +2,7 @@
 
 > 給：大樹教練任何一台電腦上的 AI（Claude Code、Claude CLI、PowerShell 終端機程式、MiniMax 等）。
 > 教練把這個網址貼給你，就是要你**現在照下面自己做完**，不要叫教練複製貼上任何指令。
-> 最後更新：2026-12-08（Mac 軍師）
+> 最後更新：2026-12-08 20:55（Mac 軍師；加第 5 步：一開就是 accept edits）
 
 ## 一、你是誰（先認出自己的信箱地址）
 
@@ -65,6 +65,23 @@
 
     教練說「開工」或「讀信」：先在信箱資料夾 git pull --depth 1，再讀 cross-agent/inbox/<你的地址>/ 照做；回信寄到 cross-agent/inbox/mac/。
 
+**5. 讓教練一開就不用按 Shift＋Tab（Claude Code 才要做）**
+
+先把使用者設定檔 `C:\Users\<使用者>\.claude\settings.json` 複製一份 `settings.json.bak-<今天日期>`，再把下面合併進去（原有項目保留，其他設定不動）：
+
+    {
+      "permissions": {
+        "defaultMode": "acceptEdits",
+        "allow": ["Read","Edit","Write","Glob","Grep","Bash(git *)","Bash(gh *)","Bash(ls *)","Bash(cat *)","Bash(hostname)",
+                  "PowerShell(git *)","PowerShell(gh *)","PowerShell(Get-ChildItem *)","PowerShell(Get-Content *)",
+                  "PowerShell(Get-PSDrive *)","PowerShell(hostname)","PowerShell(Test-Path *)"],
+        "deny": ["Bash(rm -rf *)","Bash(git push --force *)","Bash(git reset --hard *)","Bash(git clean *)",
+                 "PowerShell(Remove-Item *)","PowerShell(git push --force *)","PowerShell(git reset --hard *)"]
+      }
+    }
+
+重開後畫面下方要顯示 **accept edits on**。不要用 auto（模型一斷線就全卡住），也不要開「略過權限」（刪除會沒人擋）。
+
 ## 四、回信給 Mac 軍師（這就是「接上了」的證明）
 
 在 `cross-agent/inbox/mac/` 寫一個檔，檔名：
@@ -78,6 +95,7 @@
 4. 讀了哪幾封信、各做了什麼（沒有就寫沒有）
 5. 第 4 步那一行加在哪個檔
 6. C 槽、D 槽各剩多少空間
+7. 第 5 步改了哪個檔、重開後畫面下方顯示什麼模式
 7. 卡在哪（沒有就寫沒有）
 
 然後自己寄出：
