@@ -61,9 +61,11 @@
 
 **4. 讓自己以後每次都會收信**
 
-把這一行加進你每次啟動都會讀的說明檔（Claude Code 是工作資料夾的 `CLAUDE.md`；別的程式就加在它的啟動說明檔），回信寫出加在哪個檔：
+把這一行加進**不管從哪個資料夾開都會讀到**的說明檔：Claude Code 是使用者層級的 `C:\Users\<使用者>\.claude\CLAUDE.md`（Mac 是 `~/.claude/CLAUDE.md`），**不是**工作資料夾的 `CLAUDE.md`、也不是記憶檔（2026-12-09 佩佩電腦從別的資料夾開，讀不到規則，跑去翻 Outlook）；別的程式就加在它的全域啟動說明檔。`<信箱資料夾完整路徑>` 換成真的路徑。回信寫出加在哪個檔：
 
-    教練說「開工」或「讀信」：先在信箱資料夾 git pull --depth 1，再讀 cross-agent/inbox/<你的地址>/ 照做；回信寄到 cross-agent/inbox/mac/。
+    教練說「開工」或「讀信」＝讀 AI 之間的信，不是 Email／Outlook。先在 <信箱資料夾完整路徑> 執行 git pull，再讀 cross-agent/inbox/<你的地址>/ 照做；回信寄到 cross-agent/inbox/mac/。
+
+再在桌面做一個「讀信」捷徑：點兩下就在信箱資料夾開 Claude Code 並自動說「讀信」（Windows 是 `.bat`：`cd /d <信箱資料夾完整路徑>` 換行 `claude "讀信"`）。開完自己點一次驗證會讀到信。
 
 **5. 讓教練一開就不用按 Shift＋Tab（Claude Code 才要做）**
 
